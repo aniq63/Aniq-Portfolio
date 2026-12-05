@@ -1,30 +1,19 @@
-import About from './components/About'
+﻿import About from './components/About'
 import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 import Experience from './components/Experience'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
+import Marquee from './components/Marquee'
 import Navbar from './components/Navbar'
-import NeuralBackground from './components/NeuralBackground'
 import Projects from './components/Projects'
+import Services from './components/Services'
 import Skills from './components/Skills'
-import Writing from './components/Writing'
 import { useActiveSection } from './hooks/useActiveSection'
-import { useTheme } from './hooks/useTheme'
 
-const SECTION_IDS = [
-  'home',
-  'about',
-  'experience',
-  'skills',
-  'projects',
-  'certifications',
-  'writing',
-  'contact',
-]
+const SECTION_IDS = ['home', 'about', 'services', 'experience', 'projects', 'research', 'contact']
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme()
   const activeId = useActiveSection(SECTION_IDS)
 
   return (
@@ -32,18 +21,18 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <NeuralBackground />
-      <Navbar activeId={activeId} theme={theme} onToggleTheme={toggleTheme} />
+      <Navbar activeId={activeId} />
 
       <main id="main">
         <Hero />
         <About />
-        <Experience />
         <Skills />
+        <Services />
+        <Experience />
         <Projects />
         <Certifications />
-        <Writing />
         <Contact />
+        <Marquee />
       </main>
 
       <Footer />

@@ -65,7 +65,7 @@ export const certifications = [
   },
   {
     id: 'pulse-internship',
-    provider: 'Pulse',
+    provider: 'Pulse Energies',
     title: 'Machine Learning Engineering Internship',
     credential: null,
   },

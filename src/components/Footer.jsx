@@ -1,28 +1,70 @@
-import { contactDetails, socialLinks } from '../data/socialLinks'
+﻿import { ArrowUpRight } from 'lucide-react'
+import { contactDetails } from '../data/socialLinks'
+
+const quickLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
+]
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="site-footer">
-      <div className="container site-footer__inner">
-        <div className="site-footer__identity">
-          <span className="site-footer__name">Aniq Ramzan</span>
-          <span className="site-footer__role">Machine Learning Engineer</span>
-          <a className="site-footer__phone" href={contactDetails.phoneHref}>
-            {contactDetails.phone}
+    <footer className="site-footer section-dark">
+      <div className="container">
+        <div className="footer-cta">
+          <div>
+            <p className="footer-cta__eyebrow">Ready to build?</p>
+            <h2 className="footer-cta__title">
+              Let&apos;s make something
+              <br />
+              <span className="footer-cta__muted">worth shipping.</span>
+            </h2>
+          </div>
+          <a className="btn btn--primary footer-cta__button" href={`mailto:${contactDetails.email}`}>
+            Start a conversation
+            <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
           </a>
         </div>
 
-        <nav className="site-footer__links" aria-label="Social links">
-          {socialLinks.map((link) => (
-            <a key={link.id} href={link.href} target="_blank" rel="noreferrer noopener">
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <div className="footer-main">
+          <div className="footer-brand">
+            <div className="footer-brand__mark" aria-hidden="true">AR</div>
+            <p className="footer-brand__name">Aniq Ramzan</p>
+            <p className="footer-brand__role">Machine Learning Engineer</p>
+          </div>
 
-        <p className="site-footer__copyright">© {year} Aniq Ramzan</p>
+          <div className="footer-col">
+            <p className="footer-col__label">Quick links</p>
+            <ul className="footer-links">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <p className="footer-col__label">Location</p>
+            <p className="footer-col__text">Pakistan</p>
+            <p className="footer-col__text footer-col__text--muted">Available for remote work worldwide</p>
+          </div>
+
+          <div className="footer-col">
+            <p className="footer-col__label">Contact</p>
+            <a className="footer-col__link" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
+            <a className="footer-col__link" href={contactDetails.phoneHref}>{contactDetails.phone}</a>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <p>© {year} Aniq Ramzan. All rights reserved.</p>
+          <p className="footer-bottom__note">Built with care &amp; curiosity.</p>
+        </div>
       </div>
     </footer>
   )

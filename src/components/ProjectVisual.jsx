@@ -74,6 +74,59 @@ export default function ProjectVisual({ variant }) {
     )
   }
 
+  if (variant === 'api') {
+    return (
+      <div className="project-visual project-visual--api" aria-hidden="true">
+        <div className="api-panel">
+          <div className="api-panel__head">
+            <span className="api-panel__dot" />
+            <span className="api-panel__title">generated_docs.md</span>
+            <span className="api-panel__tag">API</span>
+          </div>
+          <div className="api-panel__lines">
+            <span className="api-line api-line--accent" />
+            <span className="api-line" />
+            <span className="api-line api-line--short" />
+            <span className="api-line" />
+            <span className="api-line api-line--accent" />
+          </div>
+          <div className="api-panel__footer">
+            <span>review</span>
+            <span className="api-panel__arrow">→</span>
+            <span>publish</span>
+          </div>
+        </div>
+        <div className="api-flow">
+          <span>repo</span>
+          <i />
+          <span>agent</span>
+          <i />
+          <span>html</span>
+        </div>
+      </div>
+    )
+  }
+
+  if (variant === 'pitch') {
+    return (
+      <div className="project-visual project-visual--pitch" aria-hidden="true">
+        <div className="pitch-sheet">
+          <div className="pitch-sheet__top">
+            <span className="pitch-sheet__role">ML Engineer</span>
+            <span className="pitch-sheet__tag">3 bullets</span>
+          </div>
+          <span className="pitch-sheet__title" />
+          <div className="pitch-sheet__bullets">
+            <span><i />Result-first impact line</span>
+            <span><i />Core technique and stack</span>
+            <span><i />Engineering rigor</span>
+          </div>
+        </div>
+        <span className="pitch-note">verify metrics ↗</span>
+      </div>
+    )
+  }
+
   return (
     <div className="project-visual project-visual--tutor" aria-hidden="true">
       <div className="tutor-bubble tutor-bubble--question">Explain retrieval</div>

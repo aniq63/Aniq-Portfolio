@@ -1,42 +1,96 @@
-import Reveal from './Reveal'
-import SectionHeading from './SectionHeading'
+﻿import Reveal from './Reveal'
 
-const highlights = [
-  'Machine learning engineering',
-  'LLM applications & RAG',
-  'Backend & API development',
-  'MLOps & model deployment',
+const metrics = [
+  { value: '5+', label: 'End-to-end AI projects shipped' },
+  { value: '11+', label: 'Certifications & programs completed' },
+  { value: '4', label: 'Articles published on ML & LLMs' },
 ]
 
 export default function About() {
   return (
-    <section className="about-section section-shell" id="about">
+    <section className="about-section section-shell section-light" id="about">
       <div className="container">
-        <SectionHeading title="Beyond Models. Building Systems." />
-
-        <div className="about-layout">
-          <Reveal className="about-layout__lead">
-            <p>
-              I&apos;m a Computer Science undergraduate at Riphah International University with a strong focus on Machine Learning Engineering and Artificial Intelligence.
-            </p>
+        <div className="about-intro">
+          <Reveal className="about-intro__heading">
+            <p className="eyebrow">About</p>
+            <h2 className="about-intro__title">
+              Building intelligent systems that hold up in the real world.
+            </h2>
           </Reveal>
 
-          <Reveal className="about-layout__body" delay={100}>
+          <Reveal className="about-intro__copy" delay={100}>
             <p>
-              My work revolves around developing practical machine learning solutions, integrating LLMs into applications, building backend services, and exploring how ML systems can move from experimentation to production.
+              I&apos;m Aniq Ramzan, a Computer Science undergraduate at Riphah International University
+              and a Machine Learning Engineer focused on practical ML systems, LLM applications, and
+              production-minded software.
             </p>
             <p>
-              I enjoy working across the ML lifecycle, from data processing and model development to API integration, evaluation, deployment, and monitoring.
+              I work across the full lifecycle&mdash;from data and modeling to APIs, evaluation,
+              deployment, and monitoring&mdash;turning experiments into tools people can actually use.
             </p>
-            <p>
-              My goal is to build intelligent systems that solve meaningful real-world problems.
-            </p>
+            <a className="text-link" href="#contact">
+              <span>Let&apos;s work together</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </Reveal>
+        </div>
 
-            <ul className="about-highlights">
-              {highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
-            </ul>
+        <Reveal className="about-statement" delay={60}>
+          <p className="about-statement__eyebrow">The engineering mind</p>
+          <h3 className="about-statement__title">
+            <span>THAT BUILDS</span>
+            <span className="about-statement__muted">INTELLIGENCE</span>
+            <span>WITH PURPOSE.</span>
+          </h3>
+        </Reveal>
+
+        <div className="about-proof">
+          <Reveal className="about-metrics">
+            {metrics.map((metric) => (
+              <div className="metric" key={metric.label}>
+                <div className="metric__value">{metric.value}</div>
+                <p className="metric__label">{metric.label}</p>
+              </div>
+            ))}
+          </Reveal>
+
+          <Reveal className="about-showcase" delay={120}>
+            <div className="showcase-card">
+              <div className="showcase-card__top">
+                <span className="showcase-card__label">What I build</span>
+                <span className="showcase-card__index">AR / 01</span>
+              </div>
+
+              <div className="showcase-card__screen">
+                <div className="showcase-card__window">
+                  <div className="showcase-card__dots" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <div className="showcase-card__content">
+                    <div className="showcase-card__code">
+                      <p><span className="sc-dim"># production ML pipeline</span></p>
+                      <p><span className="sc-accent">model</span> = train(data, features)</p>
+                      <p><span className="sc-accent">insights</span> = evaluate(model, holdout)</p>
+                      <p><span className="sc-accent">serve</span> = FastAPI(model)</p>
+                      <p><span className="sc-dim">→ deployed, monitored, useful</span></p>
+                    </div>
+                    <div className="showcase-card__bars" aria-hidden="true">
+                      <span style={{ width: '88%' }} />
+                      <span style={{ width: '72%' }} />
+                      <span style={{ width: '94%' }} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="showcase-card__footer">
+                <span>From raw data</span>
+                <span className="showcase-card__line" aria-hidden="true" />
+                <span>to deployed intelligence</span>
+              </div>
+            </div>
           </Reveal>
         </div>
       </div>

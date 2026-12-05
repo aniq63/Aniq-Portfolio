@@ -21,6 +21,10 @@ const logoNames = {
   React: 'react',
 }
 
+export function hasTechLogo(name) {
+  return Boolean(techLogos[logoNames[name]])
+}
+
 export default function TechLogo({ name, size = 16 }) {
   const path = techLogos[logoNames[name]]
 

@@ -1,50 +1,56 @@
-import { BrainCircuit, Cloud, Code2, Database, Layers } from 'lucide-react'
+﻿import { ArrowUpRight } from 'lucide-react'
 import { skillGroups } from '../data/skills'
 import Reveal from './Reveal'
-import TechLogo from './TechLogo'
-import SectionHeading from './SectionHeading'
+import TechLogo, { hasTechLogo } from './TechLogo'
 
-const icons = {
-  brain: BrainCircuit,
-  cloud: Cloud,
-  code: Code2,
-  database: Database,
-  layers: Layers,
-}
+const featured = ['Python', 'PyTorch', 'FastAPI', 'LangChain', 'PostgreSQL', 'Docker', 'MLflow', 'Hugging Face Transformers']
+const featuredLogos = new Set(featured)
+
+const toolItems = [
+  ...featured.map((name) => ({ name, icon: name })),
+  ...skillGroups
+    .flatMap((group) => group.skills)
+    .filter((name) => !featuredLogos.has(name))
+    .map((name) => ({ name, icon: name })),
+]
+  .filter((item) => hasTechLogo(item.icon))
+  .filter((item, index, list) => list.findIndex((entry) => entry.name === item.name) === index)
 
 export default function Skills() {
   return (
-    <section className="skills-section section-shell" id="skills">
+    <section className="skills-section section-shell section-light" id="skills">
       <div className="container">
-        <SectionHeading
-          title="Technical skills"
-          description="The tools I use across data, models, APIs, and deployment."
-        />
-
-        <div className="skills-grid">
-          {skillGroups.map((group, index) => {
-            const Icon = icons[group.icon]
-
-            return (
-              <Reveal key={group.id} className="skill-group" delay={index * 45}>
-                <div className="skill-group__heading">
-                  <span className="skill-group__icon" aria-hidden="true">
-                    <Icon size={18} strokeWidth={1.7} />
-                  </span>
-                  <h3>{group.title}</h3>
-                </div>
-                <ul className="skill-chips">
-                  {group.skills.map((skill) => (
-                    <li key={skill}>
-                      <TechLogo name={skill} />
-                      <span>{skill}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            )
-          })}
+        <div className="skills-header">
+          <Reveal className="skills-header__left">
+            <p className="eyebrow">Tools &amp; Tech Stack</p>
+            <h2 className="skills-header__title">
+              The stack behind
+              <br />
+              the systems.
+            </h2>
+          </Reveal>
+          <Reveal className="skills-header__right" delay={100}>
+            <p>
+              From data pipelines and model training to LLM apps, APIs, and deployment&mdash;these
+              are the tools I use to ship reliable ML products.
+            </p>
+            <a className="text-link" href="https://github.com/aniq63" target="_blank" rel="noreferrer noopener">
+              <span>See them in action</span>
+              <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+            </a>
+          </Reveal>
         </div>
+
+        <Reveal className="tools-grid" delay={60}>
+          {toolItems.map((tool) => (
+            <div className="tool-card" key={tool.name}>
+              <span className="tool-card__icon">
+                <TechLogo name={tool.icon} size={26} />
+              </span>
+              <span className="tool-card__name">{tool.name}</span>
+            </div>
+          ))}
+        </Reveal>
       </div>
     </section>
   )

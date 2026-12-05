@@ -1,284 +1,274 @@
-@media (max-width: 1080px) {
-  .primary-nav__list {
-    gap: 15px;
+﻿@media (max-width: 1180px) {
+  .primary-nav__link {
+    padding-inline: 10px;
   }
-
-  .hero__inner {
-    gap: 36px;
+  .tools-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-
-  .hero__title {
-    max-width: 14ch;
-  }
-
-  .skills-grid > :nth-child(n) {
-    grid-column: span 6;
-  }
-
-  .certifications-grid {
+  .footer-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 900px) {
-  html {
-    scroll-padding-top: 76px;
-  }
-
-  .site-header__inner {
-    min-height: 64px;
-  }
-
+@media (max-width: 980px) {
   .primary-nav {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
     display: none;
-    margin-left: 0;
-    border-bottom: 1px solid var(--line);
-    background: var(--header-bg);
+  }
+  .nav-pill__cta {
+    display: none;
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+  .nav-pill {
+    padding: 8px 8px 8px 16px;
+  }
+  .mobile-nav {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid var(--dark-line);
+    border-radius: 24px;
+    background: rgba(20, 20, 22, 0.94);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
   }
-
-  .primary-nav.is-open {
+  .mobile-nav.is-open {
     display: block;
   }
-
-  .primary-nav__list {
+  .mobile-nav__list {
+    display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    padding: 14px 24px 22px;
+    gap: 4px;
   }
-
-  .primary-nav__link {
+  .mobile-nav__link {
     display: block;
-    padding-block: 10px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    color: #d8d8d3;
+    font-size: 14px;
+    font-weight: 500;
   }
-
-  .primary-nav__link.is-active::after {
-    right: auto;
-    bottom: 7px;
-    left: 0;
-    width: 18px;
+  .mobile-nav__link:hover,
+  .mobile-nav__link.is-active {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--white);
   }
-
-  .primary-nav__mobile-contact {
-    display: block;
-    margin-top: 10px;
-  }
-
-  .primary-nav__mobile-contact .btn {
+  .mobile-nav__cta {
     width: 100%;
-  }
-
-  .header-contact {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: grid;
-  }
-
-  .hero {
-    min-height: auto;
-    padding-block: 96px 88px;
+    margin-top: 10px;
   }
 
   .hero__inner {
     grid-template-columns: 1fr;
-  }
-
-  .hero__copy {
-    max-width: 720px;
-  }
-
-  .hero__title {
-    max-width: 18ch;
-  }
-
-  .hero__visual {
-    width: 100%;
-    max-width: 640px;
-    margin-inline: auto;
-  }
-
-  .about-layout {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .about-layout__lead p {
-    max-width: 32ch;
-  }
-
-  .experience-card__header {
-    flex-direction: column;
     gap: 10px;
   }
-
-  .projects-grid__item,
-  .projects-grid__item--wide {
-    grid-column: span 6;
+  .hero__copy {
+    max-width: 680px;
+    padding-bottom: 10px;
+    order: 2;
+  }
+  .hero__visual {
+    order: 1;
+  }
+  .hero__portrait-wrap {
+    min-height: clamp(360px, 84vw, 560px);
+  }
+  .hero__badge {
+    right: 2%;
   }
 
-  .site-footer__inner {
-    flex-wrap: wrap;
+  .about-intro,
+  .about-proof,
+  .skills-header,
+  .services-header,
+  .experience-header,
+  .projects-header,
+  .research-header,
+  .research-split,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .about-intro__copy {
+    padding-top: 0;
+  }
+  .services-header__right p,
+  .skills-header__right p,
+  .experience-header__right p,
+  .projects-header__right p,
+  .research-header__right p {
+    max-width: 640px;
+  }
+
+  .experience-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .experience-row__index {
+    font-size: 2rem;
+  }
+  .experience-row__top {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .experience-row__dates {
+    padding-top: 0;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 700px) {
   .container {
-    width: min(calc(100% - 32px), var(--container));
+    width: min(calc(100% - 40px), var(--container));
   }
-
-  .section-shell {
-    padding-block: 72px;
+  .site-header {
+    padding-top: 12px;
   }
-
   .hero {
-    padding-block: 76px 70px;
+    min-height: auto;
+    padding-top: 112px;
+  }
+  .hero__lede {
+    max-width: none;
+  }
+  .hero__backword {
+    font-size: clamp(3.6rem, 16vw, 6rem);
+    top: 18px;
+  }
+  .hero__portrait-wrap {
+    min-height: 400px;
+  }
+  .hero__badge {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin: -18px 0 0 auto;
+    width: fit-content;
+  }
+  .hero__bottom span:first-child {
+    display: none;
   }
 
-  .hero__title {
-    font-size: clamp(2.8rem, 11vw, 4.2rem);
-  }
-
-  .hero__meta {
-    flex-wrap: wrap;
-  }
-
-  .about-highlights {
+  .metric {
     grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 22px 0;
+  }
+  .metric__label {
+    padding-top: 0;
+    max-width: none;
   }
 
-  .skill-group,
-  .skills-grid > :nth-child(n) {
-    grid-column: span 12;
-  }
-
-  .projects-grid__item,
-  .projects-grid__item--wide {
-    grid-column: span 12;
-  }
-
-  .certifications-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .articles-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .writing-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .presence-grid {
+  .tools-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .contact-panel {
-    padding: 28px 22px;
-    border-radius: 20px;
+  .tool-card {
+    min-height: 128px;
+    padding: 22px 16px;
   }
 
-  .site-footer__inner {
+  .services-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .services-rail {
+    display: none;
+  }
+  .services-track {
+    grid-auto-columns: minmax(260px, 82vw);
+  }
+
+  .projects-filters {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .project-card__body {
+    padding: 22px 20px;
+  }
+
+  .writing-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .writing-row__action {
+    width: 38px;
+    height: 38px;
+  }
+
+  .contact-form {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .form-field--full {
+    grid-column: span 1;
+  }
+
+  .footer-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
   }
 }
 
-@media (max-width: 520px) {
-  .site-header__inner {
-    gap: 12px;
+@media (max-width: 420px) {
+  .container {
+    width: min(calc(100% - 32px), var(--container));
   }
-
-  .wordmark__mark {
-    width: 32px;
-    height: 32px;
+  .brand__name {
+    display: none;
   }
-
-  .wordmark__name {
-    font-size: 14px;
-  }
-
-  .theme-toggle,
-  .menu-toggle {
-    width: 36px;
-    height: 36px;
-  }
-
   .hero__actions {
     flex-direction: column;
+    align-items: flex-start;
   }
-
-  .hero__actions .btn {
+  .btn {
     width: 100%;
   }
-
-  .hero__social {
-    gap: 18px;
+  .hero__secondary {
+    width: auto;
   }
-
-  .hero-graph__caption {
-    padding-right: 20px;
+  .showcase-card__content {
+    padding: 22px 16px;
   }
-
-  .section-heading h2 {
-    font-size: clamp(2.2rem, 10vw, 3rem);
+  .showcase-card__code {
+    font-size: 11px;
   }
-
-  .experience-timeline {
-    padding-left: 24px;
+  .service-card {
+    min-height: 300px;
+    padding: 24px;
   }
-
-  .experience-card__marker {
-    left: -24px;
-  }
-
-  .experience-card__content {
-    padding: 22px 18px;
-  }
-
-  .experience-card__dates {
-    width: fit-content;
-  }
-
-  .project-card__body {
-    padding: 20px;
-  }
-
-  .project-card__visual,
-  .project-card--featured .project-card__visual {
-    height: 150px;
-  }
-
-  .project-visual--reviews {
-    padding-inline: 18px;
-  }
-
-  .review-core {
-    right: 14px;
-    width: 74px;
-    height: 74px;
-    border-radius: 18px;
+  .topic-pill {
     font-size: 12px;
+    padding: 8px 13px;
   }
+}
 
-  .presence-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-links {
-    flex-direction: column;
+@media (max-width: 620px) {
+  .experience-startup {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
     gap: 14px;
+    padding: 12px;
   }
-
-  .contact-email {
-    width: 100%;
-    overflow-wrap: anywhere;
+  .experience-startup__media {
+    width: 96px;
+    height: 96px;
+    border-radius: 12px;
+  }
+  .experience-startup__name {
+    font-size: 1.1rem;
+  }
+  .experience-startup__arrow {
+    width: 36px;
+    height: 36px;
   }
 }

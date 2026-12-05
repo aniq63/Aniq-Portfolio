@@ -1,10 +1,58 @@
-export const projects = [
+﻿export const projects = [
+  {
+    id: 'api-genius',
+    name: 'API-Genius',
+    subtitle: 'Agentic API documentation generation',
+    description:
+      'API-Genius analyzes a GitHub repository and produces either structured technical Markdown documentation or a complete, single-file public API documentation website. A human review loop allows reviewers to approve generated content or request targeted revisions.',
+    problem:
+      'Teams need comprehensive API documentation quickly, but generated docs still require validation and human review before they can be trusted.',
+    contributions: [
+      'Repository analysis and prioritized code-context extraction from GitHub',
+      'LangGraph agent workflow for technical Markdown and single-file public API documentation',
+      'Human approval and targeted revision feedback loop',
+      'PostgreSQL-backed checkpoints for resumable, thread-isolated runs',
+      'Protected React workspace for projects, threads, reviews, and previews',
+    ],
+    stack: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'LangGraph', 'Gemini'],
+    github: 'https://github.com/aniq63/API-Genius',
+    demo: null,
+    visual: 'api',
+    featured: true,
+    categories: ['Generative AI'],
+    categoryLabel: 'Generative AI',
+    badge: 'Agentic Docs',
+  },
+  {
+    id: 'projectpitch-ai',
+    name: 'ProjectPitch-AI',
+    subtitle: 'Role-tailored resume project entries',
+    description:
+      'Turn a GitHub repository, project website, or your own notes into a role-tailored resume project entry. ProjectPitch-AI gathers evidence about a project, drafts a concise three-bullet description, and flags metrics you should verify before applying.',
+    problem:
+      'Strong projects are hard to translate into concise, role-specific resume bullets without overstating results.',
+    contributions: [
+      'Parallel GitHub and website evidence collection',
+      'LangGraph pipeline for planning, writing, and recruiter-style review',
+      'Role-tailored three-bullet entries with unsupported-metric flags',
+      'FastAPI API with a React 19 and TypeScript interface',
+      'Dockerized backend for portable deployment',
+    ],
+    stack: ['Python', 'FastAPI', 'React', 'LangGraph', 'Gemini', 'Docker'],
+    github: 'https://github.com/aniq63/ProjectPitch-AI',
+    demo: null,
+    visual: 'pitch',
+    featured: true,
+    categories: ['Generative AI'],
+    categoryLabel: 'Generative AI',
+    badge: 'LLM Workflow',
+  },
   {
     id: 'revuai',
     name: 'RevuAI',
     subtitle: 'Play Store Reviews Intelligence',
     description:
-      'An ML-powered application that analyzes Google Play Store reviews to extract sentiment insights and identify user feedback patterns.',
+      'An ML-powered application that analyzes Google Play Store reviews to extract sentiment insights and surface the feedback patterns that matter.',
     problem:
       'Large review volumes make it hard to see which sentiments and feedback themes actually matter.',
     contributions: [
@@ -19,13 +67,16 @@ export const projects = [
     demo: null,
     visual: 'reviews',
     featured: true,
+    categories: ['Predictive ML', 'MLOps'],
+    categoryLabel: 'Predictive ML',
+    badge: 'NLP + MLOps',
   },
   {
     id: 'inteldocs-ai',
     name: 'IntelDocs AI',
     subtitle: 'Document intelligence with RAG',
     description:
-      'An AI-powered document intelligence application that uses Retrieval-Augmented Generation to help teams interact with their documents and extract useful information.',
+      'An AI-powered document intelligence app that uses Retrieval-Augmented Generation to help teams question their documents and get grounded answers.',
     problem:
       'Teams need grounded answers from their own documents without manually searching every file.',
     contributions: [
@@ -39,13 +90,16 @@ export const projects = [
     demo: 'https://intel-docs-ai.vercel.app',
     visual: 'documents',
     featured: true,
+    categories: ['Generative AI'],
+    categoryLabel: 'Generative AI',
+    badge: 'RAG System',
   },
   {
     id: 'pulsepredict',
     name: 'PulsePredict',
     subtitle: 'Energy demand forecasting',
     description:
-      'An energy demand forecasting project developed during my Machine Learning Engineering internship at Pulse.',
+      'An energy demand forecasting project built during my ML Engineering internship at Pulse Energies, focused on reliable market-level predictions.',
     problem:
       'Energy demand shifts across markets, so forecasting needs careful evaluation and accessible inference.',
     contributions: [
@@ -59,13 +113,16 @@ export const projects = [
     demo: null,
     visual: 'forecast',
     featured: false,
+    categories: ['Predictive ML', 'MLOps'],
+    categoryLabel: 'Predictive ML',
+    badge: 'Forecasting',
   },
   {
     id: 'epl-nexus',
     name: 'EPL Nexus',
     subtitle: 'Football analytics and prediction',
     description:
-      'A machine learning football analytics and match prediction project focused on exploring football data and predictive modeling.',
+      'A machine learning football analytics and match prediction project built around clean data pipelines and tracked experiments.',
     problem:
       'Match data needs repeatable preprocessing and tracked experiments before it can support prediction.',
     contributions: [
@@ -79,13 +136,16 @@ export const projects = [
     demo: null,
     visual: 'analytics',
     featured: false,
+    categories: ['Predictive ML', 'MLOps'],
+    categoryLabel: 'Predictive ML',
+    badge: 'Analytics',
   },
   {
     id: 'mavro',
     name: 'Mavro',
     subtitle: 'AI tutor with visual explanations',
     description:
-      'An AI-powered educational assistant designed to explain technical and non-technical concepts through conversational interaction and visual whiteboard explanations.',
+      'An AI-powered educational assistant that explains concepts through conversation, a visual whiteboard, and voice interaction.',
     problem:
       'Learners often need a conversation and a visual explanation, not another block of text.',
     contributions: [
@@ -99,5 +159,8 @@ export const projects = [
     demo: null,
     visual: 'tutor',
     featured: false,
+    categories: ['Generative AI'],
+    categoryLabel: 'Generative AI',
+    badge: 'AI Tutor',
   },
 ]
