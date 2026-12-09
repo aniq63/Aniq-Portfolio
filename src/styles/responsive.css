@@ -71,8 +71,11 @@
   .hero__visual {
     order: 1;
   }
-  .hero__portrait-wrap {
-    min-height: clamp(360px, 84vw, 560px);
+  .hero__visual-wrap {
+    min-height: clamp(340px, 70vw, 540px);
+  }
+  .hero__panel {
+    margin-top: 64px;
   }
   .hero__badge {
     right: 2%;
@@ -138,14 +141,24 @@
     font-size: clamp(3.6rem, 16vw, 6rem);
     top: 18px;
   }
-  .hero__portrait-wrap {
-    min-height: 400px;
+  .hero__visual-wrap {
+    min-height: 360px;
+  }
+  .hero__panel-frame {
+    padding: 16px;
+  }
+  .hero__panel-top {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hero__panel-code {
+    font-size: 11px;
   }
   .hero__badge {
     position: relative;
     right: auto;
     bottom: auto;
-    margin: -18px 0 0 auto;
+    margin: 14px 0 0 auto;
     width: fit-content;
   }
   .hero__bottom span:first-child {
