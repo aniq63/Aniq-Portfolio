@@ -28,12 +28,12 @@ const certPreview = certifications.slice(0, 6)
 
 export default function Certifications() {
   return (
-    <section className="research-section section-shell section-light" id="research">
+    <section className="research-section section-shell section-light" id="research" aria-labelledby="research-heading">
       <div className="container">
         <div className="research-header">
           <Reveal className="research-header__left">
             <p className="eyebrow">Research &amp; Learning</p>
-            <h2 className="research-header__title">
+            <h2 id="research-heading" className="research-header__title">
               Always learning,
               <br />
               always building.
@@ -42,7 +42,7 @@ export default function Certifications() {
           <Reveal className="research-header__right" delay={100}>
             <p>
               Writing, certifications, and formal study that sharpen how I design and ship machine
-              learning systems.
+              learning and AI engineering systems.
             </p>
           </Reveal>
         </div>
@@ -55,7 +55,7 @@ export default function Certifications() {
           <div className="writing-list">
             {articles.map((article, index) => (
               <Reveal key={article.id} delay={index * 40}>
-                <a className="writing-row" href={article.href} target="_blank" rel="noreferrer noopener">
+                <a className="writing-row" href={article.href} target="_blank" rel="noopener noreferrer" aria-label={`Read article: ${article.title}`}>
                   <div className="writing-row__main">
                     <p className="writing-row__source">
                       <BookOpen size={14} strokeWidth={1.7} aria-hidden="true" />
@@ -126,7 +126,7 @@ export default function Certifications() {
                   className="cert-more"
                   href="https://www.linkedin.com/in/aniq-ramzan-ai-learner/"
                   target="_blank"
-                  rel="noreferrer noopener"
+                  rel="noopener noreferrer"
                 >
                   <span>View all on LinkedIn</span>
                   <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />

@@ -1,0 +1,18 @@
+{
+  "name": "Aniq Ramzan - Machine Learning Engineer",
+  "short_name": "Aniq Ramzan",
+  "description": "Portfolio of Aniq Ramzan, a Machine Learning Engineer building scalable AI-powered products.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c0c0e",
+  "theme_color": "#0c0c0e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

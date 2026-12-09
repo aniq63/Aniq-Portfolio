@@ -31,12 +31,12 @@ export default function Contact() {
   }
 
   return (
-    <section className="contact-section section-shell section-light" id="contact">
+    <section className="contact-section section-shell section-light" id="contact" aria-labelledby="contact-heading">
       <div className="container">
         <div className="contact-layout">
           <Reveal className="contact-intro">
             <p className="eyebrow">Contact</p>
-            <h2 className="contact-intro__title">
+            <h2 id="contact-heading" className="contact-intro__title">
               Let&apos;s build
               <br />
               something
@@ -44,8 +44,8 @@ export default function Contact() {
               <span className="contact-intro__muted">intelligent.</span>
             </h2>
             <p className="contact-intro__lede">
-              Have an ML project, a product idea, or an engineering challenge? I&apos;d love to hear
-              about it.
+              Have an ML project, an LLM application, or an AI engineering challenge? I&apos;m open to
+              remote Machine Learning Engineer opportunities and collaborations.
             </p>
 
             <div className="contact-direct">
@@ -62,7 +62,8 @@ export default function Contact() {
                 className="contact-direct__item"
                 href="https://wa.me/923433052023"
                 target="_blank"
-                rel="noreferrer noopener"
+                rel="noopener noreferrer"
+                aria-label="Contact Aniq Ramzan on WhatsApp"
               >
                 <span className="contact-direct__icon" aria-hidden="true">
                   <Phone size={18} strokeWidth={1.7} />
@@ -75,7 +76,7 @@ export default function Contact() {
             </div>
 
             <div className="contact-socials">
-              <a href="https://github.com/aniq63" target="_blank" rel="noreferrer noopener" className="contact-social">
+              <a href="https://github.com/aniq63" target="_blank" rel="noopener noreferrer" className="contact-social" aria-label="Aniq Ramzan on GitHub">
                 <GithubIcon size={18} />
                 <span>GitHub</span>
                 <ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" />
@@ -83,8 +84,9 @@ export default function Contact() {
               <a
                 href="https://www.linkedin.com/in/aniq-ramzan-ai-learner/"
                 target="_blank"
-                rel="noreferrer noopener"
+                rel="noopener noreferrer"
                 className="contact-social"
+                aria-label="Aniq Ramzan on LinkedIn"
               >
                 <LinkedinIcon size={18} />
                 <span>LinkedIn</span>

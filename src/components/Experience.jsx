@@ -28,20 +28,20 @@ const roles = [
 
 export default function Experience() {
   return (
-    <section className="experience-section section-shell section-light" id="experience">
+    <section className="experience-section section-shell section-light" id="experience" aria-labelledby="experience-heading">
       <div className="container">
         <div className="experience-header">
           <Reveal className="experience-header__left">
             <p className="eyebrow">Career Journey</p>
-            <h2 className="experience-header__title">
-              Experience built
+            <h2 id="experience-heading" className="experience-header__title">
+              Machine learning experience
               <br />
-              on real systems.
+              in real systems.
             </h2>
           </Reveal>
           <Reveal className="experience-header__right" delay={100}>
             <p>
-              Hands-on engineering where models meet production&mdash;shipping work that has to be
+              Hands-on ML engineering where models meet production&mdash;shipping work that has to be
               accurate, measurable, and useful.
             </p>
           </Reveal>
@@ -74,10 +74,11 @@ export default function Experience() {
                     <span className="experience-startup__media">
                       <img
                         src={role.startup.image}
-                        alt={`${role.startup.name} logo`}
+                        alt={`${role.startup.name} logo - energy forecasting and demand intelligence startup`}
                         width="200"
                         height="200"
                         loading="lazy"
+                        decoding="async"
                       />
                     </span>
                     <span className="experience-startup__body">

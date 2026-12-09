@@ -1,0 +1,5 @@
+# https://aniqramzan.vercel.app/robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://aniqramzan.vercel.app/sitemap.xml

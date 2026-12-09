@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Aniq Ramzan - Machine Learning Engineer">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0c0c0e"/>
+      <stop offset="100%" stop-color="#1a1412"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#d4542a"/>
+      <stop offset="100%" stop-color="#f09a7a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="160" r="260" fill="#d4542a" fill-opacity="0.12"/>
+  <circle cx="980" cy="160" r="180" fill="#d4542a" fill-opacity="0.08"/>
+  <rect x="84" y="84" width="72" height="72" rx="18" fill="url(#accent)"/>
+  <text x="120" y="132" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">AR</text>
+  <text x="84" y="290" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" fill="#f7f7f5">Aniq Ramzan</text>
+  <text x="84" y="360" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="400" fill="#f09a7a">Machine Learning Engineer</text>
+  <text x="84" y="430" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#cfcfca">Building scalable AI-powered products</text>
+  <text x="84" y="540" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#a7a7a3">aniqramzan.vercel.app</text>
+  <rect x="84" y="470" width="220" height="2" fill="url(#accent)"/>
+</svg>

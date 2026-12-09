@@ -1,7 +1,7 @@
-export default function ProjectVisual({ variant }) {
+﻿export default function ProjectVisual({ variant, label = 'Project visual' }) {
   if (variant === 'reviews') {
     return (
-      <div className="project-visual project-visual--reviews" aria-hidden="true">
+      <div className="project-visual project-visual--reviews" role="img" aria-label={label}>
         <div className="review-rows">
           <span className="review-row">
             <i className="review-dot review-dot--positive" />
@@ -31,7 +31,7 @@ export default function ProjectVisual({ variant }) {
 
   if (variant === 'documents') {
     return (
-      <div className="project-visual project-visual--documents" aria-hidden="true">
+      <div className="project-visual project-visual--documents" role="img" aria-label={label}>
         <div className="document-stack">
           <span />
           <span />
@@ -48,7 +48,7 @@ export default function ProjectVisual({ variant }) {
 
   if (variant === 'forecast') {
     return (
-      <div className="project-visual project-visual--forecast" aria-hidden="true">
+      <div className="project-visual project-visual--forecast" role="img" aria-label={label}>
         <svg viewBox="0 0 320 160" preserveAspectRatio="none">
           <path className="forecast-grid" d="M0 40H320M0 80H320M0 120H320" />
           <path className="forecast-band" d="M0 122C40 112 58 124 92 98S150 72 184 84S236 58 270 48S304 36 320 42V160H0Z" />
@@ -61,7 +61,7 @@ export default function ProjectVisual({ variant }) {
 
   if (variant === 'analytics') {
     return (
-      <div className="project-visual project-visual--analytics" aria-hidden="true">
+      <div className="project-visual project-visual--analytics" role="img" aria-label={label}>
         <svg viewBox="0 0 320 160">
           <path className="analytics-links" d="M42 108 104 54 176 96 248 44M104 54 176 96 272 120M42 108 176 96" />
           <circle cx="42" cy="108" r="7" />
@@ -76,7 +76,7 @@ export default function ProjectVisual({ variant }) {
 
   if (variant === 'api') {
     return (
-      <div className="project-visual project-visual--api" aria-hidden="true">
+      <div className="project-visual project-visual--api" role="img" aria-label={label}>
         <div className="api-panel">
           <div className="api-panel__head">
             <span className="api-panel__dot" />
@@ -92,7 +92,7 @@ export default function ProjectVisual({ variant }) {
           </div>
           <div className="api-panel__footer">
             <span>review</span>
-            <span className="api-panel__arrow">→</span>
+            <span className="api-panel__arrow">â†’</span>
             <span>publish</span>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function ProjectVisual({ variant }) {
 
   if (variant === 'pitch') {
     return (
-      <div className="project-visual project-visual--pitch" aria-hidden="true">
+      <div className="project-visual project-visual--pitch" role="img" aria-label={label}>
         <div className="pitch-sheet">
           <div className="pitch-sheet__top">
             <span className="pitch-sheet__role">ML Engineer</span>
@@ -122,13 +122,13 @@ export default function ProjectVisual({ variant }) {
             <span><i />Engineering rigor</span>
           </div>
         </div>
-        <span className="pitch-note">verify metrics ↗</span>
+        <span className="pitch-note">verify metrics â†—</span>
       </div>
     )
   }
 
   return (
-    <div className="project-visual project-visual--tutor" aria-hidden="true">
+    <div className="project-visual project-visual--tutor" role="img" aria-label={label}>
       <div className="tutor-bubble tutor-bubble--question">Explain retrieval</div>
       <div className="tutor-bubble tutor-bubble--answer">
         <span />
@@ -143,3 +143,4 @@ export default function ProjectVisual({ variant }) {
     </div>
   )
 }
+

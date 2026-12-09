@@ -51,24 +51,24 @@ export default function Services() {
   }
 
   return (
-    <section className="services-section section-shell section-dark" id="services">
+    <section className="services-section section-shell section-dark" id="services" aria-labelledby="services-heading">
       <div className="container">
         <div className="services-header">
           <Reveal className="services-header__left">
             <p className="eyebrow">Services</p>
-            <h2 className="services-header__title">
-              How I can help
+            <h2 id="services-heading" className="services-header__title">
+              Machine learning engineering
               <br />
-              you build.
+              services.
             </h2>
           </Reveal>
           <Reveal className="services-header__right" delay={100}>
             <p>
-              Practical engineering across the ML lifecycle&mdash;built to solve real problems, not
-              just demo well.
+              Practical AI engineering across the ML lifecycle&mdash;from model development to
+              deployment&mdash;built to solve real product problems.
             </p>
             <a className="btn btn--outline" href="#contact">
-              Explore More
+              Discuss a project
             </a>
           </Reveal>
         </div>

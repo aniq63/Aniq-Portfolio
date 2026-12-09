@@ -138,15 +138,41 @@
 
 .hero__copy {
   padding-block: clamp(10px, 3vw, 40px) clamp(24px, 4vw, 72px);
-  max-width: 580px;
+  max-width: 620px;
+}
+
+.hero__title {
+  margin: 0 0 24px;
+}
+
+.hero__title-main {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6.6vw, 6.2rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: #f4f4f1;
+}
+
+.hero__title-sub {
+  display: block;
+  max-width: 760px;
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #d7d7d2;
 }
 
 .hero__lede {
-  margin-top: 28px;
-  max-width: 520px;
+  margin-top: 0;
+  max-width: 560px;
   color: #d6d6d1;
-  font-size: clamp(1.02rem, 0.95rem + 0.45vw, 1.22rem);
-  line-height: 1.75;
+  font-size: clamp(1.02rem, 0.95rem + 0.45vw, 1.18rem);
+  line-height: 1.8;
 }
 
 .hero__actions {
@@ -1716,8 +1742,8 @@
 
 .footer-main {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.5fr) minmax(0, 0.7fr) minmax(0, 0.9fr);
-  gap: 36px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.45fr) minmax(0, 0.45fr) minmax(0, 0.7fr) minmax(0, 0.9fr);
+  gap: 32px;
   padding: clamp(34px, 4vw, 52px) 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }

@@ -8,29 +8,34 @@ const metrics = [
 
 export default function About() {
   return (
-    <section className="about-section section-shell section-light" id="about">
+    <section className="about-section section-shell section-light" id="about" aria-labelledby="about-heading">
       <div className="container">
         <div className="about-intro">
           <Reveal className="about-intro__heading">
-            <p className="eyebrow">About</p>
-            <h2 className="about-intro__title">
-              Building intelligent systems that hold up in the real world.
+            <p className="eyebrow">About Aniq Ramzan</p>
+            <h2 id="about-heading" className="about-intro__title">
+              Machine Learning Engineer focused on production AI systems.
             </h2>
           </Reveal>
 
           <Reveal className="about-intro__copy" delay={100}>
             <p>
               I&apos;m Aniq Ramzan, a Computer Science undergraduate at Riphah International University
-              and a Machine Learning Engineer focused on practical ML systems, LLM applications, and
-              production-minded software.
+              in Pakistan and a Machine Learning Engineer specializing in practical ML systems, LLM
+              applications, and AI-powered software products.
             </p>
             <p>
-              I work across the full lifecycle&mdash;from data and modeling to APIs, evaluation,
-              deployment, and monitoring&mdash;turning experiments into tools people can actually use.
+              I work across the full lifecycle&mdash;from data preparation and modeling to backend APIs,
+              evaluation, deployment, and monitoring&mdash;building scalable AI systems that are reliable
+              in real-world use, not just in notebooks.
+            </p>
+            <p>
+              My core focus includes Generative AI, Retrieval-Augmented Generation (RAG), agentic AI
+              workflows, and MLOps for production machine learning.
             </p>
             <a className="text-link" href="#contact">
               <span>Let&apos;s work together</span>
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">&rarr;</span>
             </a>
           </Reveal>
         </div>

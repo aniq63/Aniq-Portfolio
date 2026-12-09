@@ -3,22 +3,26 @@ import Reveal from './Reveal'
 
 export default function Hero() {
   return (
-    <section className="hero section-dark" id="home">
+    <section className="hero section-dark" id="home" aria-label="Aniq Ramzan - Machine Learning Engineer">
       <div className="hero__inner container">
         <Reveal className="hero__copy">
-          <p className="eyebrow">Machine Learning Engineer</p>
+          <p className="eyebrow">Machine Learning Engineer &middot; AI Engineer &middot; Pakistan</p>
+          <h1 className="hero__title">
+            <span className="hero__title-main">Aniq Ramzan</span>
+            <span className="hero__title-sub">Machine Learning Engineer building scalable AI-powered products.</span>
+          </h1>
           <p className="hero__lede">
-            I build practical ML systems, LLM applications, and intelligent software that moves from
-            experimentation to production.
+            I design and ship production-oriented machine learning systems, LLM applications, agentic
+            AI workflows, and RAG pipelines that move from experimentation to real-world deployment.
           </p>
 
           <div className="hero__actions">
             <a href="/cv/Aniq_Ramzan_CV.pdf" className="btn btn--primary" download="Aniq_Ramzan_CV.pdf">
               <Download size={16} strokeWidth={1.8} aria-hidden="true" />
-              Download CV
+              <span>Download CV</span>
             </a>
             <a href="#projects" className="hero__secondary">
-              <span>Explore my work</span>
+              <span>Explore AI/ML projects</span>
               <ArrowDownRight size={16} strokeWidth={1.8} aria-hidden="true" />
             </a>
           </div>
@@ -26,7 +30,7 @@ export default function Hero() {
           <div className="hero__meta">
             <span>Pakistan</span>
             <span className="hero__meta-dot" aria-hidden="true" />
-            <span>Open to remote ML engineering roles</span>
+            <span>Open to remote Machine Learning Engineer roles</span>
           </div>
         </Reveal>
 
@@ -37,7 +41,7 @@ export default function Hero() {
               <span>RAMZAN</span>
             </div>
 
-            <div className="hero__portrait" aria-label="Portrait placeholder for Aniq Ramzan">
+            <div className="hero__portrait" role="img" aria-label="Portrait placeholder representing Aniq Ramzan, Machine Learning Engineer">
               <div className="hero__portrait-frame">
                 <div className="hero__portrait-silhouette" aria-hidden="true">
                   <svg viewBox="0 0 420 560" role="presentation">

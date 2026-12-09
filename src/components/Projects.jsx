@@ -25,21 +25,21 @@ export default function Projects() {
   }
 
   return (
-    <section className="projects-section section-shell section-dark" id="projects">
+    <section className="projects-section section-shell section-dark" id="projects" aria-labelledby="projects-heading">
       <div className="container">
         <div className="projects-header">
           <Reveal className="projects-header__left">
             <p className="eyebrow">Projects</p>
-            <h2 className="projects-header__title">
-              Selected work,
+            <h2 id="projects-heading" className="projects-header__title">
+              AI &amp; machine learning
               <br />
-              built to ship.
+              projects.
             </h2>
           </Reveal>
           <Reveal className="projects-header__right" delay={100}>
             <p>
-              A mix of LLM products, forecasting systems, and applied ML&mdash;each taken from idea to
-              working software.
+              Production-oriented LLM apps, RAG systems, agentic AI workflows, and predictive ML
+              projects&mdash;built end to end from problem to deployment.
             </p>
           </Reveal>
         </div>
@@ -66,9 +66,9 @@ export default function Projects() {
         <div className="projects-grid">
           {visible.map((project, index) => (
             <Reveal key={project.id} className="projects-grid__item" delay={(index % 2) * 80}>
-              <article className="project-card">
+              <article className="project-card" aria-label={`${project.name} project`}>
                 <div className={`project-card__media project-card__media--${project.visual}`}>
-                  <ProjectVisual variant={project.visual} />
+                  <ProjectVisual variant={project.visual} label={`${project.name} - ${project.subtitle}`} />
                   <div className="project-card__badges">
                     <span className="project-badge">{project.badge}</span>
                     <span className="project-badge project-badge--muted">{project.categoryLabel}</span>
@@ -91,19 +91,31 @@ export default function Projects() {
                   <div className="project-card__footer">
                     <div className="project-card__links">
                       {project.github ? (
-                        <a href={project.github} className="project-link" target="_blank" rel="noreferrer noopener">
+                        <a
+                          href={project.github}
+                          className="project-link"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${project.name} source code on GitHub`}
+                        >
                           <GithubIcon size={16} />
-                          <span>Code</span>
+                          <span>Source code</span>
                         </a>
                       ) : null}
                       {project.demo ? (
-                        <a href={project.demo} className="project-link" target="_blank" rel="noreferrer noopener">
+                        <a
+                          href={project.demo}
+                          className="project-link"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${project.name} live demo`}
+                        >
                           <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
                           <span>Live demo</span>
                         </a>
                       ) : null}
                       {!project.github && !project.demo ? (
-                        <span className="project-link project-link--muted">Internal build</span>
+                        <span className="project-link project-link--muted">Private / internal build</span>
                       ) : null}
                     </div>
                     <span className="project-card__index">{String(index + 1).padStart(2, '0')}</span>

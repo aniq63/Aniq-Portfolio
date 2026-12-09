@@ -18,24 +18,24 @@ const toolItems = [
 
 export default function Skills() {
   return (
-    <section className="skills-section section-shell section-light" id="skills">
+    <section className="skills-section section-shell section-light" id="skills" aria-labelledby="skills-heading">
       <div className="container">
         <div className="skills-header">
           <Reveal className="skills-header__left">
             <p className="eyebrow">Tools &amp; Tech Stack</p>
-            <h2 className="skills-header__title">
-              The stack behind
+            <h2 id="skills-heading" className="skills-header__title">
+              Machine learning &amp; AI
               <br />
-              the systems.
+              engineering stack.
             </h2>
           </Reveal>
           <Reveal className="skills-header__right" delay={100}>
             <p>
-              From data pipelines and model training to LLM apps, APIs, and deployment&mdash;these
-              are the tools I use to ship reliable ML products.
+              From data pipelines and model training to LLM apps, FastAPI backends, and
+              deployment&mdash;these are the tools I use to build and ship reliable AI/ML products.
             </p>
-            <a className="text-link" href="https://github.com/aniq63" target="_blank" rel="noreferrer noopener">
-              <span>See them in action</span>
+            <a className="text-link" href="https://github.com/aniq63" target="_blank" rel="noopener noreferrer">
+              <span>See projects on GitHub</span>
               <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
             </a>
           </Reveal>
