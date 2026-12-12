@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react'
-import { ArrowUpRight, Mail, Phone } from 'lucide-react'
+import { ArrowUpRight, Mail, Phone, X } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './BrandIcons'
 import { contactDetails } from '../data/socialLinks'
 import Reveal from './Reveal'
@@ -12,6 +12,8 @@ export default function Contact() {
   const [subject, setSubject] = useState('')
   const [message, setMessage] = useState('')
   const [selected, setSelected] = useState([])
+  const [status, setStatus] = useState('idle')
+  const [popup, setPopup] = useState({ open: false, type: 'success', text: '' })
 
   const toggleTopic = (topic) => {
     setSelected((current) =>
@@ -19,15 +21,54 @@ export default function Contact() {
     )
   }
 
-  const handleSubmit = (event) => {
+  const closePopup = () => setPopup((current) => ({ ...current, open: false }))
+
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    const finalSubject = subject.trim() || 'Portfolio inquiry'
-    const topicLine = selected.length ? `Topics: ${selected.join(', ')}` : ''
-    const body = [`Name: ${name}`, `Email: ${email}`, topicLine, '', message]
-      .filter(Boolean)
-      .join('\n')
-    const href = `mailto:${contactDetails.email}?subject=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(body)}`
-    window.location.href = href
+    setStatus('sending')
+
+    const payload = {
+      name,
+      email,
+      subject: subject.trim() || 'Portfolio inquiry',
+      message,
+      topics: selected.length ? selected.join(', ') : 'Not specified',
+      _subject: `Portfolio inquiry: ${subject.trim() || 'New message'} from ${name}`,
+      _template: 'table',
+      _captcha: 'false',
+    }
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/aniqramzan5758@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      })
+
+      if (!response.ok) throw new Error('Request failed')
+
+      setStatus('success')
+      setPopup({
+        open: true,
+        type: 'success',
+        text: 'Your message has been sent successfully. I will get back to you soon.',
+      })
+      setName('')
+      setEmail('')
+      setSubject('')
+      setMessage('')
+      setSelected([])
+    } catch {
+      setStatus('error')
+      setPopup({
+        open: true,
+        type: 'error',
+        text: 'Something went wrong while sending your message. Please try again or email me directly.',
+      })
+    }
   }
 
   return (
@@ -168,16 +209,35 @@ export default function Contact() {
               </div>
 
               <div className="form-actions form-field--full">
-                <button type="submit" className="btn btn--primary">
-                  Send Message
+                <button type="submit" className="btn btn--primary" disabled={status === 'sending'}>
+                  {status === 'sending' ? 'Sending...' : 'Send Message'}
                   <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
                 </button>
-                <p className="form-note">This will open your mail app with the details pre-filled.</p>
+                <p className="form-note">Your message will be sent directly to me.</p>
               </div>
             </form>
           </Reveal>
         </div>
       </div>
+
+      {popup.open ? (
+        <div className="form-modal" role="dialog" aria-modal="true" aria-labelledby="form-modal-title">
+          <button type="button" className="form-modal__backdrop" aria-label="Close message" onClick={closePopup} />
+          <div className={`form-modal__card ${popup.type === 'error' ? 'is-error' : 'is-success'}`}>
+            <button type="button" className="form-modal__close" aria-label="Close" onClick={closePopup}>
+              <X size={18} strokeWidth={1.8} />
+            </button>
+            <p className="eyebrow form-modal__eyebrow">{popup.type === 'error' ? 'Message not sent' : 'Message sent'}</p>
+            <h3 id="form-modal-title" className="form-modal__title">
+              {popup.type === 'error' ? 'Something went wrong' : 'Thank you for reaching out'}
+            </h3>
+            <p className="form-modal__text">{popup.text}</p>
+            <button type="button" className="btn btn--primary form-modal__action" onClick={closePopup}>
+              {popup.type === 'error' ? 'Close' : 'Got it'}
+            </button>
+          </div>
+        </div>
+      ) : null}
     </section>
   )
 }
